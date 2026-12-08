@@ -24,5 +24,37 @@ namespace Cinema.Application.Services.Implementations
 			// todo validationns
 			_userRepository.AddUser(user);
 		}
+
+
+		public void LogInUser(string email, string password)
+		{
+			// todo login logic
+		    var user = _userRepository.GetUserByEmail(email);
+		
+
+			if (user.IsVerified)
+			{
+				if (BCrypt.Net.BCrypt.Verify(password, user.Password))
+				{
+					Console.WriteLine("Loged In Successfully");
+				}
+			}
+			else
+			{
+				Console.WriteLine("first you need to verify");
+			}
+
+		}
+
+
+		public void UpdateUser(User user)
+		{
+			_userRepository.UpdateUser(user);
+		}
+
+		public User GetUserByEmail(string email)
+		{
+			return _userRepository.GetUserByEmail(email);
+		}
 	}
 }

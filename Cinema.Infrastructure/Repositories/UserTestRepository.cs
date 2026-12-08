@@ -13,5 +13,25 @@ namespace Cinema.Infrastructure.Repositories
 		{
 			File.AppendAllLines(_ppath, [user.ToString()]);
 		}
+
+		public void DeleteUser(int id)
+		{
+			throw new NotImplementedException();
+		}
+
+		public User GetUserByEmail(string email)
+		{
+			throw new NotImplementedException();
+		}
+
+		public User GetUserById(int id)
+		{
+			throw new NotImplementedException();
+		}
+
+		public void UpdateUser(User user)
+		{
+			throw new NotImplementedException();
+		}
 	}
 }

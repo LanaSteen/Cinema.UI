@@ -12,7 +12,7 @@ namespace Cinema.UI
 	{
 		static void Main(string[] args)
 		{
-			IUserRepository	userRepository = new UserTestRepository();
+			IUserRepository	userRepository = new UserRespository();
 
 			IUserService userService = new UserService(userRepository);
 

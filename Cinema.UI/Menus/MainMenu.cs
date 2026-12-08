@@ -39,11 +39,11 @@ namespace Cinema.UI.Menus
 						Console.WriteLine("Registration selected.");
 						break;
 					case "2":
-						// Login logic here
+						LoginUser();
 						Console.WriteLine("Login selected.");
 						break;
 					case "3":
-						// Verification logic here
+						VerifyUser();
 						Console.WriteLine("Verification selected.");
 						break;
 					case "0":
@@ -90,6 +90,36 @@ namespace Cinema.UI.Menus
 		}
 
 		
+		private void LoginUser()
+		{
+			Console.WriteLine("Enter user email");
+			string email = Console.ReadLine();
+			Console.WriteLine("Enter user password");
+			string password = Console.ReadLine();
+			_userService.LogInUser(email, password);
+		}
+
+
+		private void VerifyUser()
+		{
+			Console.WriteLine("Enter email");
+		   string email = Console.ReadLine();
+			Console.WriteLine("Enter verification code");
+			string code = Console.ReadLine();
+
+			var user = _userService.GetUserByEmail(email);
+
+			if(user.VerificationCode == code)
+			{
+				user.IsVerified = true;
+				_userService.UpdateUser(user);
+				Console.WriteLine("User verified successfully");
+			}
+			else
+			{
+				Console.WriteLine("Invalid verification code");
+			}
+		}
 
 		// registratio
 		// login  // bCrypt. verify
