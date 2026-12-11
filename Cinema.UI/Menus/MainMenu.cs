@@ -1,6 +1,7 @@
 ﻿using Cinema.Application.Services.Implementations;
 using Cinema.Application.Services.Interfaces;
 using Cinema.Domain.Models;
+using Cinema.Infrastructure.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -10,10 +11,11 @@ namespace Cinema.UI.Menus
 	public class MainMenu
 	{
 		private readonly IUserService _userService;
-
-		public MainMenu(IUserService userService)
+		private readonly LogRepository _logRepository;
+		public MainMenu(IUserService userService, LogRepository logRepository)
 		{
 			_userService = userService;
+			_logRepository = logRepository;
 		}	
 
 		public void Show()
@@ -36,14 +38,17 @@ namespace Cinema.UI.Menus
 				{
 					case "1":
 						RegisterUser();
+						//_logRepository.Log("User registration attempted.");
 						Console.WriteLine("Registration selected.");
 						break;
 					case "2":
 						LoginUser();
+						//_logRepository.Log("User login attempted.");
 						Console.WriteLine("Login selected.");
 						break;
 					case "3":
 						VerifyUser();
+						//_logRepository.Log("User verification attempted.");
 						Console.WriteLine("Verification selected.");
 						break;
 					case "0":
@@ -87,6 +92,7 @@ namespace Cinema.UI.Menus
 
 
 			_userService.RegisterUser( user);
+			_logRepository.Log($"User {user.Email} registered with verification code {user.VerificationCode}.");
 		}
 
 		
@@ -97,9 +103,8 @@ namespace Cinema.UI.Menus
 			Console.WriteLine("Enter user password");
 			string password = Console.ReadLine();
 			_userService.LogInUser(email, password);
+			_logRepository.Log($"User {email} logged in.");
 
-
-		
 		}
 
 
@@ -117,10 +122,12 @@ namespace Cinema.UI.Menus
 				user.IsVerified = true;
 				_userService.UpdateUser(user);
 				Console.WriteLine("User verified successfully");
+				_logRepository.Log($"User {email} verified successfully.");
 			}
 			else
 			{
 				Console.WriteLine("Invalid verification code");
+				_logRepository.Log($"User {email} Invalid verification code {code}");
 			}
 		}
 

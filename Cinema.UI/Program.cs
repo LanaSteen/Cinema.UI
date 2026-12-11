@@ -16,9 +16,9 @@ namespace Cinema.UI
 			IEmailService emailSevrice = new EmailService();
 
 			IUserService userService = new UserService(userRepository, emailSevrice);
+			LogRepository logRepository = new LogRepository();
 
-
-			MainMenu menu = new MainMenu(userService);
+			MainMenu menu = new MainMenu(userService, logRepository);
 
 			menu.Show();
 
