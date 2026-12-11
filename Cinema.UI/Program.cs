@@ -13,8 +13,9 @@ namespace Cinema.UI
 		static void Main(string[] args)
 		{
 			IUserRepository	userRepository = new UserRespository();
+			IEmailService emailSevrice = new EmailService();
 
-			IUserService userService = new UserService(userRepository);
+			IUserService userService = new UserService(userRepository, emailSevrice);
 
 
 			MainMenu menu = new MainMenu(userService);

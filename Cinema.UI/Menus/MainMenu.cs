@@ -97,6 +97,9 @@ namespace Cinema.UI.Menus
 			Console.WriteLine("Enter user password");
 			string password = Console.ReadLine();
 			_userService.LogInUser(email, password);
+
+
+		
 		}
 
 
