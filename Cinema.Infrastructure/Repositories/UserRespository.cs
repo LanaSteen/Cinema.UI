@@ -10,13 +10,14 @@ namespace Cinema.Infrastructure.Repositories
 	public class UserRespository : IUserRepository
 	{
 
-		private readonly string _path = "C:\\Users\\l4nst\\Desktop\\Cinema.UI\\Cinema.Infrastructure\\Data\\User.txt";
+		private readonly string _path = "C:\\Users\\l4nst\\Desktop\\Cinema\\Cinema.Infrastructure\\Data\\User.txt";
 
 
 		public void AddUser(User user)
 		{
 			int maxId = GetAllUsers ().Max(x => x.Id);
 			user.Id = maxId + 1;
+			user.VerificationCode = new Random().Next(1000, 9999).ToString();
 			File.AppendAllLines(_path, [user.ToString()]);
 		}
 		//return $"{Id}|{UserName}|{Email}|{Password}|{IsActive}|{VerificationCode}|{IsVerified}|{Role}";

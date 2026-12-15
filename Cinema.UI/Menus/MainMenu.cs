@@ -1,7 +1,10 @@
-﻿using Cinema.Application.Services.Implementations;
+﻿using Cinema.Application.DTOs;
+using Cinema.Application.Services.Implementations;
 using Cinema.Application.Services.Interfaces;
 using Cinema.Domain.Models;
 using Cinema.Infrastructure.Repositories;
+using Microsoft.Extensions.Configuration;
+using Spectre.Console;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -11,11 +14,17 @@ namespace Cinema.UI.Menus
 	public class MainMenu
 	{
 		private readonly IUserService _userService;
+		private readonly IConfiguration _configuration;
 		private readonly LogRepository _logRepository;
-		public MainMenu(IUserService userService, LogRepository logRepository)
+
+		private readonly UserMenu _userMenu;
+		public MainMenu(IUserService userService, LogRepository logRepository, 
+			IConfiguration configuration, UserMenu userMenu)
 		{
 			_userService = userService;
 			_logRepository = logRepository;
+			_configuration = configuration;
+			_userMenu = userMenu;
 		}	
 
 		public void Show()
@@ -67,22 +76,49 @@ namespace Cinema.UI.Menus
 		private void RegisterUser()
 		{
 			Random random = new Random();
-			User user = new User();
+			RegisterUserDTO user = new RegisterUserDTO();
 			Console.WriteLine("Enter user name");
 			user.UserName = Console.ReadLine();
-			Console.WriteLine("Enter user password");
-			//user.Password = Console.ReadLine(); // hash
-			user.Password = BCrypt.Net.BCrypt.HashPassword(Console.ReadLine());
+
+
+			var password = new TextPrompt<string>("Enter your [green]password[/]:")
+	.Secret();
+
+			var result = AnsiConsole.Prompt(password);
+
+			user.Password = BCrypt.Net.BCrypt.HashPassword(result);
+
+			//Console.WriteLine("Enter user password");
+			////user.Password = Console.ReadLine(); // hash
+			//user.Password = BCrypt.Net.BCrypt.HashPassword(Console.ReadLine());
 			Console.WriteLine("Enter user email");
 			user.Email = Console.ReadLine();
-			Console.WriteLine("Enter user active status (true/false)");		
-			user.IsActive = true;
-			
-			user.VerificationCode = random.Next(1000, 9999).ToString();
-			user.IsVerified = false;
-			Console.WriteLine("enter your role");
-			user.Role = Enum.Parse<UserRole>(Console.ReadLine());
 
+
+
+			var role = AnsiConsole.Prompt(
+				new SelectionPrompt<string>()
+					.Title("Select your role")
+					.AddChoices("Admin", "User"));
+
+
+			//Console.WriteLine("enter your role");
+			user.Role = Enum.Parse<UserRole>(role);
+
+			if (user.Role == UserRole.Admin)
+			{
+				Console.WriteLine("Enter secret word");
+				string secretWord = Console.ReadLine();
+				if (_configuration.GetSection("secretWord").Value.Equals(secretWord))
+				{
+					Console.WriteLine("Secret word is correct. You can register as Admin.");
+				}
+				else
+				{
+					Console.WriteLine("Incorrect secret word. You cannot register as Admin.");
+					return;
+				}
+			}
 			//tODO
 			//if(user.Role == UserRole.Admin)
 			//{
@@ -92,7 +128,7 @@ namespace Cinema.UI.Menus
 
 
 			_userService.RegisterUser( user);
-			_logRepository.Log($"User {user.Email} registered with verification code {user.VerificationCode}.");
+			_logRepository.Log($"User {user.Email} registered");
 		}
 
 		
@@ -104,6 +140,19 @@ namespace Cinema.UI.Menus
 			string password = Console.ReadLine();
 			_userService.LogInUser(email, password);
 			_logRepository.Log($"User {email} logged in.");
+
+			User user = _userService.GetUserByEmail(email);
+
+
+
+			if(user.Role == UserRole.User)
+			{
+				_userMenu.ShowMenu();
+			}
+			else
+			{
+				// admin menu show menu
+			}
 
 		}
 

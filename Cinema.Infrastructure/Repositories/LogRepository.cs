@@ -8,7 +8,7 @@ namespace Cinema.Infrastructure.Repositories
 	public class LogRepository
 	{
 
-		private readonly string logFilePath = "C:\\Users\\l4nst\\Desktop\\Cinema.UI\\Cinema.Infrastructure\\Data\\logs.txt";
+		private readonly string logFilePath = "C:\\Users\\l4nst\\Desktop\\Cinema\\Cinema.Infrastructure\\Data\\logs.txt";
 
 		static string GetLocalIpAdress()
 		{

@@ -6,5 +6,11 @@ namespace Cinema.UI.Menus
 {
 	public class UserMenu
 	{
+
+		public void ShowMenu()
+		{
+
+
+		}
 	}
 }

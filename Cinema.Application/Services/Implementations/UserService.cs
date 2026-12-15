@@ -1,4 +1,5 @@
-﻿using Cinema.Application.Services.Interfaces;
+﻿using Cinema.Application.DTOs;
+using Cinema.Application.Services.Interfaces;
 using Cinema.Domain.Interfaces;
 using Cinema.Domain.Models;
 using System;
@@ -21,13 +22,20 @@ namespace Cinema.Application.Services.Implementations
 			_emailService = emailService;
 		}
 
-		public void RegisterUser(User user)
+		public void RegisterUser(RegisterUserDTO userDto)
 		{
-            var existingUser = _userRepository.GetUserByEmail(user.Email);
+            var existingUser = _userRepository.GetUserByEmail(userDto.Email);
             if(existingUser != null)
 			{
 				throw new Exception("User with this email already exists.");
 			}
+            User user = new User();
+            user.UserName = userDto.UserName;
+            user.Email = userDto.Email;
+            user.Password = userDto.Password;
+            user.Role = userDto.Role;
+
+
 
 			_userRepository.AddUser(user);
 

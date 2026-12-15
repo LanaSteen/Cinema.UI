@@ -4,3 +4,7 @@
 2|gg|kolot78546@knyda.com|$2a$11$ta5VLH8eMPazWYIBnRWXO.9yNy7seFvcvuz/rN8yryTVxV2UV40Ha|True|5293|False|Admin
 3|??|kolot78546@knyda.com|$2a$11$3AVi.BtdnuAxWlsdyo66penYmKM9FfNzNEq6MOfueo3W68MXS/18S|True|2890|False|Admin
 4|gg|hatoya9016@gamelug.com|$2a$11$HXtuhQXDj9oI.xGj.ZfldOMM5cDi1bpJVynn5auy.AjwXbrAv2yC2|True|7835|False|User
+5|ff|hisokod935@daastore.com|$2a$11$is6KIPZaUv7OdfOtdCb10.AwejsAvGuXbkcnfJRnX8bDFyjAPEBrW|True|4592|False|Admin
+6|newdd|nexora5743@celebgp.com|$2a$11$2QU/pCiyavzLaRuLD83n/epFyyVRfgwSrE5/or8f3FJeXAK/e/Vv2|True|4916|False|Admin
+7|ggg|napiv90446@celebgp.com|$2a$11$8oA1CxFP1GUJPuK3AqfZYeR2BzR6JKuwS7vYT7reex.YxJ4vzAMRa|True|9950|False|Admin
+8|rrrr|lonor39479@daastore.com|$2a$11$ZcT75kkf6JAG/n7sGQPxKuc5ftaNSHzVW.AZ606kY8liRVS0020Pe|True|2635|True|User
